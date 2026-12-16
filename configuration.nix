@@ -62,6 +62,13 @@
     variant = "";
   };
 
+  networking.nameservers = [
+    "1.1.1.1"
+    "9.9.9.9"
+  ];
+  networking.networkmanager.dns = "none";
+  networking.dhcpcd.extraConfig = "nohook resolv.conf";
+
   console.keyMap = "fr-latin1";
 
   services.printing.enable = true;

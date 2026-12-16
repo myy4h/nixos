@@ -19,6 +19,7 @@
     pkgs-unstable.satty
     wl-clipboard
     wf-recorder
+    wl-clip-persist
     hyprpolkitagent
   ];
 
