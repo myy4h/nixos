@@ -5,15 +5,15 @@
         "nixpkgs": "nixpkgs"
       },
       "locked": {
-        "lastModified": 1796910158,
-        "narHash": "sha256-2NkKnliVpp60sgF4/u5adZOU20A3Jfz0x4WuoxfxR7w=",
-        "owner": "oxcl",
+        "lastModified": 1797463033,
+        "narHash": "sha256-ICCd7XWCcG4c3ERr1A785NpJgy3bxC4FEWx361pwAJg=",
+        "owner": "myy4h",
         "repo": "nix-flake-helium-browser",
-        "rev": "8d7d83c3a3f3ba0b810a211f33664d6e49f4d412",
+        "rev": "13a56362743d3fcd27ce29679a335a9cca7ccbbb",
         "type": "github"
       },
       "original": {
-        "owner": "oxcl",
+        "owner": "myy4h",
         "repo": "nix-flake-helium-browser",
         "type": "github"
       }

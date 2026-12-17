@@ -9,6 +9,7 @@
     foliate
     onlyoffice-desktopeditors
     #spotify
+    strawberry
     mpv
     nicotine-plus
     #obs-studio
