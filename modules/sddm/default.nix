@@ -11,10 +11,6 @@ let
     [output]
     name=HDMI-A-1
     mode=off
-
-    [shell]
-    cursor-theme=Adwaita
-    cursor-size=24
   '';
   hyprlain = pkgs.callPackage ./hyprlain.nix { };
 in
@@ -22,9 +18,7 @@ in
 
   environment.systemPackages = [
     hyprlain
-    pkgs.adwaita-icon-theme
   ];
-
   services.displayManager = {
     sddm = {
       enable = true;

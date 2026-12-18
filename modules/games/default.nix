@@ -18,11 +18,21 @@
       protonup-ng
       pcsx2
       melonds
-      prismlauncher
       xivlauncher
       #mangohud
       osu-lazer-bin
       lutris
+
+      (prismlauncher.override {
+        additionalLibs = with pkgs; [
+          libxtst
+          libxi
+          libx11
+          libxt
+          libxext
+          libxrender
+        ];
+      })
     ]);
 
   environment.sessionVariables = {

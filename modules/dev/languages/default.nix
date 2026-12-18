@@ -11,7 +11,6 @@
     [
       gcc
       cmake
-      #jre
       nodejs
       bun
       clang-tools

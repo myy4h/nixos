@@ -57,10 +57,6 @@
   services.upower.enable = true;
   programs.dconf.enable = true;
 
-  services.xserver.desktopManager.xfce = {
-    enable = true;
-  };
-
   services.xserver.xkb = {
     layout = "fr";
     variant = "";
@@ -103,10 +99,6 @@
       "networkmanager"
       "wheel"
     ];
-    packages = with pkgs; [
-      kdePackages.kate
-      #  thunderbird
-    ];
     shell = pkgs.zsh;
   };
 
@@ -141,7 +133,7 @@
     nerd-fonts.bigblue-terminal
     nerd-fonts.departure-mono
     inconsolata
-    #nerd-fonts.iosevka-term
+    victor-mono
   ];
 
   fonts.fontconfig.enable = true;

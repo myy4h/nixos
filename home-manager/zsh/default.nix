@@ -20,12 +20,11 @@
     };
 
     shellAliases = {
-      ll = "ls -la";
+      ll = "ls -lA";
       la = "ls -A";
       nrs = "sudo nixos-rebuild switch --flake /etc/nixos#fayeiha --impure";
       ncg = "sudo nix-collect-garbage";
       nxc = "cd /etc/nixos/";
-      vkps2 = "ENABLE_VKBASALT=1 pcsx2-qt";
       vkbc = "nvim ~/.config/vkBasalt/vkBasalt.conf";
       ".." = "cd ..";
       mpvmp = "mpv . --no-video --loop-playlist=force";
