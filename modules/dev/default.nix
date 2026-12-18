@@ -11,6 +11,7 @@
     git
     #helix
     pkgs-unstable.devenv
+    gnumake
   ];
 
 }

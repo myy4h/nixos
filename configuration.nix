@@ -57,6 +57,10 @@
   services.upower.enable = true;
   programs.dconf.enable = true;
 
+  services.xserver.desktopManager.xfce = {
+    enable = true;
+  };
+
   services.xserver.xkb = {
     layout = "fr";
     variant = "";
