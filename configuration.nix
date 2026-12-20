@@ -122,6 +122,7 @@
     helium
     pkgs-unstable.yazi
     pkgs-unstable.yt-dlp
+    alacritty-graphics
     #mullvad-vpn
     #qutebrowser
     #bitwig-studio
