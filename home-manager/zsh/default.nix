@@ -20,7 +20,7 @@
     };
 
     shellAliases = {
-      ll = "ls -lA";
+      ll = "ls -la";
       la = "ls -A";
       nrs = "sudo nixos-rebuild switch --flake /etc/nixos#fayeiha --impure";
       ncg = "sudo nix-collect-garbage";

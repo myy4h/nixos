@@ -18,9 +18,9 @@ function y() {
 toggle-sink() {
     local cur
     cur=$(wpctl inspect @DEFAULT_AUDIO_SINK@ | awk 'NR==1{gsub(",","",$2); print $2}')
-    if [[ $cur == 55 ]]; then
-        wpctl set-default 57
+    if [[ $cur == 56 ]]; then
+        wpctl set-default 58
     else
-        wpctl set-default 55
+        wpctl set-default 56
     fi
 }
