@@ -6,7 +6,6 @@
     okular
     kate
     gwenview
-    ark
   ];
 
 }

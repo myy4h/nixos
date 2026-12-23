@@ -3,7 +3,6 @@
 {
 
   imports = [
-    ./editor
     ./languages
   ];
   programs.direnv.enable = true;
@@ -12,6 +11,8 @@
     #helix
     pkgs-unstable.devenv
     gnumake
+    zed-editor
+    neovim
   ];
 
 }

@@ -6,25 +6,27 @@
     ./wine.nix
   ];
 
-  environment.systemPackages = with pkgs; [
-    #localsend
-    fastfetch
-    pkgs-unstable.bat
-    btop
-    #smartmontools
-    mame-tools
-    protontricks
-    #innoextract
-    vkbasalt
-    vulkan-tools
-    ffmpeg
-    fzf
-    ripgrep
-    tree-sitter
-    tmux
-    protonplus
-    p7zip-rar
-  ];
+  environment.systemPackages =
+    with pkgs;
+    [
+      #localsend
+      fastfetch
+      btop
+      #smartmontools
+      mame-tools
+      #innoextract
+      vkbasalt
+      vulkan-tools
+      ffmpeg
+      fzf
+      ripgrep
+      tree-sitter
+      tmux
+    ]
+    ++ (with pkgs-unstable; [
+      bat
+      p7zip-rar
+    ]);
 
   environment.sessionVariables = {
     VK_ADD_LAYER_PATH = "${pkgs.vkbasalt}/share/vulkan/implicit_layer.d";

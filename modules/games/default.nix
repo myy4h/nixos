@@ -13,6 +13,8 @@
     with pkgs;
     [
       mgba
+      protonplus
+      protontricks
     ]
     ++ (with pkgs-unstable; [
       protonup-ng
