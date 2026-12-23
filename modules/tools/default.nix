@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ pkgs, pkgs-unstable, ... }:
 
 {
 
@@ -9,6 +9,7 @@
   environment.systemPackages = with pkgs; [
     #localsend
     fastfetch
+    pkgs-unstable.bat
     btop
     #smartmontools
     mame-tools

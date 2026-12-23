@@ -7,6 +7,8 @@
     useTheme = "half-life";
   };
 
+  programs.fzf.enableZshIntegration = true;
+
   programs.zsh = {
     enable = true;
     enableCompletion = true;
