@@ -7,6 +7,7 @@
     ./git.nix
     ./spicetify.nix
     ./cursor
+    ./rofi.nix
   ];
 
   xdg.desktopEntries.pcsx2-vkbasalt = {

@@ -14,7 +14,6 @@
     xdg-desktop-portal-hyprland
     quickshell
     qt6.qtdeclarative
-    fuzzel
     swaynotificationcenter
     pkgs-unstable.satty
     wl-clipboard
