@@ -41,4 +41,10 @@ in
     options = optionsEx;
   };
 
+  fileSystems."/mnt/media/fofo" = {
+    device = "/dev/disk/by-uuid/86A8199CA8198BB5";
+    fsType = "ntfs-3g";
+    options = optionsEx;
+  };
+
 }
