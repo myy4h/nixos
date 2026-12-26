@@ -5,8 +5,14 @@
 }:
 
 {
-  programs.steam.enable = true;
-  programs.steam.gamescopeSession.enable = true;
+
+  programs.steam = {
+    enable = true;
+    gamescopeSession.enable = true;
+    extraCompatPackages = with pkgs-unstable; [
+      proton-ge-bin
+    ];
+  };
   programs.gamemode.enable = true;
 
   environment.systemPackages =

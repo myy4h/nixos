@@ -5,8 +5,13 @@
     nixpkgs.url = "nixpkgs/nixos-26.11";
     nixpkgs-unstable.url = "nixpkgs/nixos-unstable";
     luciole.url = "github:noctalia-dev/luciole";
-    spicetify-nix.url = "github:Gerg-L/spicetify-nix";
-    helium-flake.url = "github:myy4h/nix-flake-helium-browser";
+    spicetify-nix = {
+      url = "github:Gerg-L/spicetify-nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    helium-flake = {
+      url = "github:myy4h/nix-flake-helium-browser";
+    };
     home-manager = {
       url = "github:nix-community/home-manager/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
