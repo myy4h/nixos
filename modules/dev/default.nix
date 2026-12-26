@@ -9,7 +9,7 @@
   environment.systemPackages = with pkgs; [
     git
     helix
-    pkgs-unstable.devenv
+    devenv
     gnumake
     zed-editor
     neovim

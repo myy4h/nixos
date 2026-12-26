@@ -6,9 +6,9 @@
     [
       krita
       blender
+      aseprite
     ]
     ++ (with pkgs-unstable; [
-      aseprite
     ]);
 
 }
