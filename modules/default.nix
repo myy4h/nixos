@@ -9,6 +9,6 @@
     ./tools
     ./hyprland
     ./kde
-    ./sddm
+    ./greeter
   ];
 }
