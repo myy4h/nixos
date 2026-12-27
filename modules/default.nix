@@ -10,5 +10,6 @@
     ./hyprland
     ./kde
     ./greeter
+    ./xfce
   ];
 }
