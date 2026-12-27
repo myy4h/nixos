@@ -16,9 +16,9 @@
       clang-tools
       #rustup
       lua55Packages.lua
+      python3
     ]
     ++ (with pkgs-unstable; [
-      python3
       go
       #raylib
     ]);

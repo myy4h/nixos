@@ -22,10 +22,10 @@
       ripgrep
       tree-sitter
       tmux
+      p7zip-rar
     ]
     ++ (with pkgs-unstable; [
       bat
-      p7zip-rar
     ]);
 
   environment.sessionVariables = {
