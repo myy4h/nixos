@@ -10,7 +10,6 @@
     with pkgs;
     [
       gcc
-      cmake
       nodejs
       bun
       clang-tools

@@ -12,6 +12,7 @@
     helium-flake = {
       url = "github:myy4h/nix-flake-helium-browser";
     };
+    nib.url = "github:manic-systems/nib";
     home-manager = {
       url = "github:nix-community/home-manager/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -19,14 +20,11 @@
   };
 
   outputs =
-    {
+    inputs@{
       self,
       nixpkgs,
       nixpkgs-unstable,
-      luciole,
       home-manager,
-      spicetify-nix,
-      helium-flake,
       ...
     }:
     let
@@ -42,9 +40,7 @@
         specialArgs = {
           inherit
             pkgs-unstable
-            luciole
-            helium-flake
-            spicetify-nix
+            inputs
             ;
         };
         modules = [
@@ -56,7 +52,7 @@
               useUserPackages = true;
               users.fayeiha = import ./home.nix;
               backupFileExtension = "backup";
-              extraSpecialArgs = { inherit pkgs-unstable spicetify-nix; };
+              extraSpecialArgs = { inherit pkgs-unstable inputs; };
             };
           }
         ];

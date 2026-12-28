@@ -6,22 +6,20 @@
   config,
   pkgs,
   pkgs-unstable,
-  luciole,
-  helium-flake,
+  inputs,
   ...
 }:
-
 {
   imports = [
     ./hardware-configuration.nix
     ./modules
     ./disk.nix
-    luciole.nixosModules.default
+    inputs.luciole.nixosModules.default
   ];
 
   nixpkgs.overlays = [
     (import ./pkgs/default.nix)
-    helium-flake.overlays.default
+    inputs.helium-flake.overlays.default
   ];
 
   programs.luciole.enable = true;
