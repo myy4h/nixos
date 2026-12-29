@@ -1,13 +1,16 @@
 # Aurora image machine configuration
-{pkgs, ... }: {
+{pkgs, inputs, ... }: {
 
-
-
+  nixpkgs.overlays = [
+        inputs.helium-flake.overlays.default
+    ]; 
+ programs.zsh.enable = true;
   networking.hostName = "aurora";
   users.users."myy4h" = {
     isNormalUser = true;
     extraGroups = [ "wheel" ];
     hashedPasswordFile = "/var/lib/aurora/owner-password.hash";
+    shell = pkgs.zsh;
   };
   	environment.systemPackages = with pkgs; [
 		vim
@@ -19,10 +22,11 @@
 		yazi
 		rofi
 		cmake
-librewolf
-tree-sitter
-gcc
+        librewolf
+        tree-sitter
+        gcc
         fastfetch
+        helium
 	];
 
     fonts.fontconfig.enable = true;

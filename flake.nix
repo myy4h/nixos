@@ -1,21 +1,42 @@
 {
   description = "This Mac's Aurora NixOS configuration";
 
-
   inputs = {
-  aurora.url = "github:aurora-silicon/nixos-aurora/channel-testing";
-  nixpkgs.url = "nixpkgs/nixos-26.11";
-  helium-flake = {
-	url = "github:oxcl/nix-flake-helium-browser";
-   };
+    aurora.url = "github:aurora-silicon/nixos-aurora/channel-testing";
+    nixpkgs.url = "nixpkgs/nixos-26.11";
+    nixpkgs-unstable.url = "nixpkgs/nixos-unstable";
+    helium-flake = {
+      url = "github:oxcl/nix-flake-helium-browser";
+    };
+    home-manager = {
+      url = "github:nix-community/home-manager/release-26.11";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
- 
 
   outputs =
-    { aurora, nixpkgs, helium-flake, ... }:
+    inputs@{
+      self,
+      aurora,
+      nixpkgs,
+      nixpkgs-unstable,
+      home-manager,
+      ...
+    }:
     let
-      system = aurora.inputs.nixpkgs.lib.nixosSystem {
-        system = "aarch64-linux";
+      system = "aarch64-linux";
+      pkgs-unstable = import nixpkgs-unstable {
+        inherit system;
+        config.allowUnfree = true;
+      };
+      auroraConfig = aurora.inputs.nixpkgs.lib.nixosSystem {
+        inherit system;
+        specialArgs = {
+          inherit
+            pkgs-unstable
+            inputs
+            ;
+        };
         modules = [
           aurora.inputs.apple-silicon.nixosModules.default
           aurora.nixosModules.default
@@ -32,13 +53,23 @@
           ./machine.nix
           # Put your own packages, services, and NixOS options here.
           ./owner.nix
+          home-manager.nixosModules.home-manager
+          {
+            home-manager = {
+              useGlobalPkgs = true;
+              useUserPackages = true;
+              users.myy4h = import ./home.nix;
+              backupFileExtension = "backup";
+              extraSpecialArgs = { inherit pkgs-unstable inputs; };
+            };
+          }
         ];
       };
     in
     {
       # The `aurora` output stays available even if you change networking.hostName.
       nixosConfigurations =
-        { aurora = system; }
-        // { ${system.config.networking.hostName} = system; };
+        { aurora = auroraConfig; }
+        // { ${auroraConfig.config.networking.hostName} = auroraConfig; };
     };
 }

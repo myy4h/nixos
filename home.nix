@@ -1,0 +1,9 @@
+{config, pkgs, ...}:
+{
+    home.stateVersion = "26.11";
+
+  imports = [
+        ./home-manager
+        ./dotfiles
+    ];
+}
