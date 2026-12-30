@@ -24,7 +24,10 @@
   networking.hostName = "aurora";
   users.users."myy4h" = {
     isNormalUser = true;
-    extraGroups = [ "wheel" ];
+    extraGroups = [
+      "wheel"
+      "kvm"
+    ];
     hashedPasswordFile = "/var/lib/aurora/owner-password.hash";
     shell = pkgs.zsh;
   };

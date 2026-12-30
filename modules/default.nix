@@ -1,8 +1,7 @@
 { ... }:
 
 {
-    imports = [
-        ./hyprland
-        ./gme
-    ];
+  imports = [
+    ./hyprland
+  ];
 }

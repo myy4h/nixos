@@ -13,7 +13,6 @@
       url = "github:noctalia-dev/noctalia/cachix";
     };
     luciole.url = "github:noctalia-dev/luciole/cachix";
-    nixos-mmuvm-fex.url = "github:nrabulinski/nixos-muvm-fex";
     spicetify-nix = {
       url = "github:Gerg-L/spicetify-nix";
       inputs.nixpkgs.follows = "nixpkgs";

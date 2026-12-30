@@ -13,11 +13,12 @@ let
 in
 {
   boot.binfmt.emulatedSystems = [ "x86_64-linux" ];
-  nixpkgs.overlays = [ inputs.nixos-mmuvm-fex.overlays.default ];
 
   environment.systemPackages = [
     pkgs-x86.wineWow64Packages.waylandFull
     pkgs.muvm
+    pkgs.fex
+    pkgs.squashfuse
     pkgs.box64
     pkgs-x86.winetricks
   ];
