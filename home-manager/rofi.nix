@@ -7,7 +7,6 @@
     package = pkgs.rofi;
     settings = {
       show-icons = true;
-      dpi = 192;
     };
   };
 }

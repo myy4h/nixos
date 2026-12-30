@@ -4,13 +4,23 @@
   inputs = {
     aurora.url = "github:aurora-silicon/nixos-aurora/channel-testing";
     nixpkgs.url = "nixpkgs/nixos-26.11";
+    nib.url = "github:manic-systems/nib";
     nixpkgs-unstable.url = "nixpkgs/nixos-unstable";
     helium-flake = {
       url = "github:oxcl/nix-flake-helium-browser";
     };
-    home-manager = {
-      url = "github:nix-community/home-manager/release-26.11";
+    noctalia = {
+      url = "github:noctalia-dev/noctalia/cachix";
+    };
+    luciole.url = "github:noctalia-dev/luciole/cachix";
+    nixos-mmuvm-fex.url = "github:nrabulinski/nixos-muvm-fex";
+    spicetify-nix = {
+      url = "github:Gerg-L/spicetify-nix";
       inputs.nixpkgs.follows = "nixpkgs";
+    };
+    home-manager = {
+      url = "github:nix-community/home-manager";
+      inputs.nixpkgs.follows = "nixpkgs-unstable";
     };
   };
 
@@ -21,6 +31,8 @@
       nixpkgs,
       nixpkgs-unstable,
       home-manager,
+      noctalia,
+      luciole,
       ...
     }:
     let
@@ -42,6 +54,8 @@
           aurora.nixosModules.default
           aurora.nixosModules.image
           aurora.nixosModules.installed
+          noctalia.nixosModules.default
+          luciole.nixosModules.default
           {
             nixpkgs.overlays = [
               aurora.inputs.apple-silicon.overlays.default
@@ -68,8 +82,11 @@
     in
     {
       # The `aurora` output stays available even if you change networking.hostName.
-      nixosConfigurations =
-        { aurora = auroraConfig; }
-        // { ${auroraConfig.config.networking.hostName} = auroraConfig; };
+      nixosConfigurations = {
+        aurora = auroraConfig;
+      }
+      // {
+        ${auroraConfig.config.networking.hostName} = auroraConfig;
+      };
     };
 }

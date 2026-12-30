@@ -10,6 +10,7 @@ let
     kitty = "kitty";
     alacritty = "alacritty";
     yazi = "yazi";
+        hypr = "hypr";
   };
 in
 {

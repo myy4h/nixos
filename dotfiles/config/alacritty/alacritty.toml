@@ -9,10 +9,10 @@ program = "zsh"
 [window]
 padding = { x = 0, y = 0 }
 dynamic_padding = true 
-opacity = 0.9
+opacity = 0.7
 
 [font]
-size = 17
+size = 12
 normal = {family = "VictorMono-Regular"} 
 
 [keyboard]
