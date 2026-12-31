@@ -14,15 +14,12 @@
     ./hardware-configuration.nix
     ./modules
     ./disk.nix
-    inputs.luciole.nixosModules.default
   ];
 
   nixpkgs.overlays = [
     (import ./pkgs/default.nix)
     inputs.helium-flake.overlays.default
   ];
-
-  programs.luciole.enable = true;
 
   #virtualisation.vmware.host.enable = true;
 

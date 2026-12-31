@@ -9,9 +9,6 @@
   programs.steam = {
     enable = true;
     gamescopeSession.enable = true;
-    extraCompatPackages = with pkgs-unstable; [
-      proton-ge-bin
-    ];
   };
   programs.gamemode.enable = true;
 
@@ -21,9 +18,9 @@
       mgba
       protonplus
       protontricks
+      protonup-ng
     ]
     ++ (with pkgs-unstable; [
-      protonup-ng
       pcsx2
       melonds
       xivlauncher

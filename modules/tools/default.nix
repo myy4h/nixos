@@ -33,6 +33,4 @@
     DXVK_HUD = 0;
   };
 
-  services.mpd.enable = false;
-
 }
