@@ -16,6 +16,7 @@
     ./modules
   ];
 
+  time.timeZone = "Europe/Brussels";
   boot.plymouth.enable = false;
 
   services.flatpak.enable = true;
@@ -33,6 +34,7 @@
   };
   environment.systemPackages = with pkgs; [
     vim
+    taisei
     mupdf
     qbittorrent
     yt-dlp
