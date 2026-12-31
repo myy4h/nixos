@@ -20,9 +20,13 @@
   boot.plymouth.enable = false;
 
   services.flatpak.enable = true;
+
   nixpkgs.config.allowUnfree = true;
+
   programs.zsh.enable = true;
+
   networking.hostName = "aurora";
+
   users.users."myy4h" = {
     isNormalUser = true;
     extraGroups = [
@@ -67,22 +71,10 @@
     nerd-fonts.bigblue-terminal
     nerd-fonts.jetbrains-mono
   ];
-  services.xserver = {
-    enable = true;
-    exportConfiguration = true;
 
+  services.xserver = {
     xkb.layout = "fr";
     xkb.variant = "mac";
-
-    extraConfig = ''
-      		Section "OutputClass"
-      		 Identifier "appledrm"
-      		 MatchDriver "apple"
-      		 Driver "modesetting"
-      		 Option "PrimaryGPU" "true"
-               Option "SWcursor" "true"
-      		Endsection
-      		'';
   };
 
   console.useXkbConfig = true;
@@ -104,6 +96,7 @@
     enable = true;
     wifi.backend = "iwd";
   };
+
   networking.wireless.iwd.enable = true;
 
   programs.nm-applet.enable = true;

@@ -65,7 +65,7 @@
           # Hardware and installer layout (keep this import).
           ./machine.nix
           # Put your own packages, services, and NixOS options here.
-          ./owner.nix
+          ./configuration.nix
           home-manager.nixosModules.home-manager
           {
             home-manager = {
